@@ -9,7 +9,6 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: Text("sasa")),
       body: Center(child: Text('da')),
       drawer: Drawer(),
-      backgroundColor: Color.fromARGB(0, 2, 2, 241),
     );
   }
 }
