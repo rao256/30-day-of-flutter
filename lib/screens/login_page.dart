@@ -24,15 +24,15 @@ class LoginPage extends StatelessWidget {
                   obscureText: true,
                   decoration: InputDecoration(label: Text("passward")),
                 ),
-                SizedBox(height: 30),
-                ElevatedButton(
-                  onPressed: () {
-                    print("hi");
-                  },
-                  child: Text("login"),
-                ),
               ],
             ),
+          ),
+          SizedBox(height: 30),
+          ElevatedButton(
+            onPressed: () {
+              print("hi");
+            },
+            child: Text("login"),
           ),
         ],
       ),
