@@ -7,6 +7,7 @@ class LoginPage extends StatelessWidget {
       color: Colors.white,
       child: Column(
         children: [
+          SizedBox(height: 50),
           Image.asset("assets/images/m.png"),
           Padding(
             padding: const EdgeInsets.all(16.0),
