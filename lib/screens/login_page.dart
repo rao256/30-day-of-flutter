@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:practice/screens/routes.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  bool onchangebutton = false;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -30,11 +36,40 @@ class LoginPage extends StatelessWidget {
               ),
             ),
             SizedBox(height: 30),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pushNamed(context, MyRoute.homepage);
+            // ElevatedButton(
+            //   onPressed: () {
+            //
+            //   },
+            //   child: Text("login"),
+            // ),
+            InkWell(
+              onTap: () {
+                setState(() {
+                  onchangebutton = true;
+                });
+                // Navigator.pushNamed(context, MyRoute.homepage);
               },
-              child: Text("login"),
+              child: AnimatedContainer(
+                duration: Duration(milliseconds: 1000),
+                height: 50,
+                width: onchangebutton ? 50 : 150,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple,
+                  // shape: onchangebutton ? BoxShape.circle : BoxShape.rectangle,
+                  borderRadius: BorderRadius.circular(onchangebutton ? 50 : 8),
+                ),
+                child: onchangebutton
+                    ? Icon(Icons.done, color: Colors.white)
+                    : Text(
+                        "Login",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+              ),
             ),
           ],
         ),
