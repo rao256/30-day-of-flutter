@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:practice/screens/home_page.dart';
 import 'package:practice/screens/login_page.dart';
+import 'package:practice/screens/routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,8 +13,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: "/",
-      routes: {"/": (context) => LoginPage(), "/home": (context) => HomePage()},
+      initialRoute: MyRoute.loginpage,
+      routes: {
+        MyRoute.loginpage: (context) => LoginPage(),
+        MyRoute.homepage: (context) => HomePage(),
+      },
     );
   }
 }
