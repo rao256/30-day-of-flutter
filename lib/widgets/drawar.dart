@@ -19,16 +19,22 @@ class Mydrawar extends StatelessWidget {
         children: [
           const UserAccountsDrawerHeader(
             decoration: BoxDecoration(color: Color(0xFF004D40)),
-            accountName: Text(
-              "Hi Rao",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            accountName: Padding(
+              padding: EdgeInsets.only(top: 10),
+              child: Text(
+                "Hi Rao",
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
             ),
             accountEmail: Padding(
-              padding: EdgeInsets.only(top: 4.0),
+              padding: EdgeInsets.only(bottom: 0),
               child: Text("rao@gmail.com"),
             ),
-            currentAccountPicture: CircleAvatar(
-              backgroundImage: AssetImage("assets/images/login.png"),
+            currentAccountPicture: Padding(
+              padding: EdgeInsets.all(0),
+              child: CircleAvatar(
+                backgroundImage: AssetImage("assets/images/login.png"),
+              ),
             ),
           ),
 

@@ -8,13 +8,14 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool onchangebutton = false;
-  final _fromkey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
+
   movetohomepage(BuildContext context) async {
-    if (_fromkey.currentState!.validate()) {
+    if (_formKey.currentState!.validate()) {
       setState(() {
         onchangebutton = true;
       });
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 1));
       await Navigator.pushNamed(context, MyRoute.homepage);
       setState(() {
         onchangebutton = false;
@@ -25,27 +26,39 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: 50),
-            Image.asset("assets/images/login.png"),
+            Container(
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(40),
+                ),
+              ),
+              padding: const EdgeInsets.only(top: 50, bottom: 30),
+              child: Image.asset(
+                "assets/images/login.png",
+                fit: BoxFit.contain,
+              ),
+            ),
+            const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Form(
-                key: _fromkey,
+                key: _formKey,
                 child: Column(
                   children: [
                     TextFormField(
-                      decoration: InputDecoration(
-                        label: Text("username"),
-                        hint: null,
+                      decoration: const InputDecoration(
+                        labelText: "Username",
                         hintText: "name@example.com",
                       ),
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return "username cannot be empty";
+                          return "Username cannot be empty";
                         } else {
                           return null;
                         }
@@ -53,12 +66,12 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     TextFormField(
                       obscureText: true,
-                      decoration: InputDecoration(label: Text("password")),
+                      decoration: const InputDecoration(labelText: "Password"),
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return "password cannot be empty";
+                          return "Password cannot be empty";
                         } else if (value.length < 8) {
-                          return "password must be at least 8 character";
+                          return "Password must be at least 8 characters";
                         } else {
                           return null;
                         }
@@ -68,20 +81,20 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
-            SizedBox(height: 30),
+            const SizedBox(height: 30),
             Material(
-              color: Color(0xFF004D40),
+              color: const Color(0xFF004D40),
               borderRadius: BorderRadius.circular(onchangebutton ? 50 : 8),
               child: InkWell(
                 onTap: () async => movetohomepage(context),
                 child: AnimatedContainer(
-                  duration: Duration(milliseconds: 200),
+                  duration: const Duration(milliseconds: 200),
                   height: 50,
                   width: onchangebutton ? 50 : 150,
                   alignment: Alignment.center,
                   child: onchangebutton
-                      ? Icon(Icons.done, color: Colors.white)
-                      : Text(
+                      ? const Icon(Icons.done, color: Colors.white)
+                      : const Text(
                           "Login",
                           style: TextStyle(
                             color: Colors.white,
@@ -92,6 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),

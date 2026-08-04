@@ -7,10 +7,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Catalog App"),
-        backgroundColor: Color(0xFF004D40),
-      ),
+      appBar: AppBar(title: Text("Catalog App")),
       body: Center(child: Text('data')),
       drawer: Mydrawar(),
     );
