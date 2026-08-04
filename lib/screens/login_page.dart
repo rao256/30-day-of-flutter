@@ -53,10 +53,12 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     TextFormField(
                       obscureText: true,
-                      decoration: InputDecoration(label: Text("passward")),
+                      decoration: InputDecoration(label: Text("password")),
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return "username cannot be empty";
+                          return "password cannot be empty";
+                        } else if (value.length < 8) {
+                          return "password must be at least 8 character";
                         } else {
                           return null;
                         }
@@ -68,7 +70,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             SizedBox(height: 30),
             Material(
-              color: Color.fromRGBO(56, 189, 248, 1),
+              color: Color(0xFF004D40),
               borderRadius: BorderRadius.circular(onchangebutton ? 50 : 8),
               child: InkWell(
                 onTap: () async => movetohomepage(context),

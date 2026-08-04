@@ -13,7 +13,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: MyRoute.loginpage,
+      initialRoute: MyRoute.homepage,
+      debugShowCheckedModeBanner: false,
       routes: {
         MyRoute.loginpage: (context) => LoginPage(),
         MyRoute.homepage: (context) => HomePage(),
