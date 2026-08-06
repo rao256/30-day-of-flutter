@@ -10,14 +10,14 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // *day 11 we learn about context
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       themeMode: ThemeMode.system,
       theme: MyThemes.lightTheme(context),
       darkTheme: MyThemes.darkTheme(context),
-      initialRoute: MyRoute.loginpage,
+      initialRoute: MyRoute.homepage,
       debugShowCheckedModeBanner: false,
       routes: {
         MyRoute.loginpage: (context) => LoginPage(),
