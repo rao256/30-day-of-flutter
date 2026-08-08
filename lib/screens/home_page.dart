@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:practice/products/products.dart';
 import 'package:practice/widgets/drawar.dart';
-import 'package:practice/widgets/product_widget.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -31,17 +30,310 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkTheme = Theme.of(context).brightness == Brightness.dark;
+    final primary = Theme.of(context).primaryColor;
+
     return Scaffold(
-      appBar: AppBar(title: Text("Catalog App")),
-      body: (CatalogModel.items != null && CatalogModel.items.isNotEmpty)
-          ? ListView.builder(
-              itemCount: CatalogModel.items.length,
-              itemBuilder: (context, index) {
-                return ProductWidget(item: CatalogModel.items[index]);
-              },
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      extendBodyBehindAppBar: false,
+      appBar: AppBar(
+        title: const Text("Catalog App"),
+        actions: [
+          IconButton(icon: const Icon(Icons.search_rounded), onPressed: () {}),
+          IconButton(
+            icon: const Icon(Icons.shopping_bag_outlined),
+            onPressed: () {},
+          ),
+          const SizedBox(width: 6),
+        ],
+      ),
+      body: (CatalogModel.items.isNotEmpty)
+          ? RefreshIndicator(
+              color: primary,
+              onRefresh: () async => loadData(),
+              child: CustomScrollView(
+                slivers: [
+                  // Small heading / greeting section
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Explore Products",
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              color: isDarkTheme
+                                  ? Colors.white
+                                  : const Color(0xFF1B1B1B),
+                              letterSpacing: -0.3,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            "${CatalogModel.items.length} items curated for you",
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isDarkTheme
+                                  ? Colors.grey.shade400
+                                  : Colors.grey.shade600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    sliver: SliverGrid(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 18,
+                            crossAxisSpacing: 16,
+                            childAspectRatio: 0.62,
+                          ),
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        final item = CatalogModel.items[index];
+                        return _ProductCard(
+                          item: item,
+                          isDarkTheme: isDarkTheme,
+                          primary: primary,
+                        );
+                      }, childCount: CatalogModel.items.length),
+                    ),
+                  ),
+                ],
+              ),
             )
-          : Center(child: CircularProgressIndicator.adaptive()),
+          : Center(
+              child: CircularProgressIndicator.adaptive(
+                valueColor: AlwaysStoppedAnimation<Color>(primary),
+              ),
+            ),
       drawer: Mydrawar(),
+    );
+  }
+}
+
+class _ProductCard extends StatefulWidget {
+  const _ProductCard({
+    required this.item,
+    required this.isDarkTheme,
+    required this.primary,
+  });
+
+  final Item item;
+  final bool isDarkTheme;
+  final Color primary;
+
+  @override
+  State<_ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<_ProductCard> {
+  bool isFav = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+    final isDarkTheme = widget.isDarkTheme;
+    final primary = widget.primary;
+
+    final cardColor = Theme.of(context).colorScheme.surface;
+    final imageBgColor = isDarkTheme
+        ? const Color(0xFF262626)
+        : const Color(0xFFF2F4F5);
+    final textColor = isDarkTheme ? Colors.white : const Color(0xFF1B1B1B);
+    final descColor = isDarkTheme ? Colors.grey.shade400 : Colors.grey.shade600;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          debugPrint("hello world");
+        },
+        borderRadius: BorderRadius.circular(20),
+        splashColor: primary.withValues(alpha: 0.08),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: cardColor,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isDarkTheme
+                  ? Colors.white.withValues(alpha: 0.06)
+                  : Colors.black.withValues(alpha: 0.04),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: isDarkTheme
+                    ? Colors.black.withValues(alpha: 0.35)
+                    : Colors.black.withValues(alpha: 0.06),
+                blurRadius: 16,
+                spreadRadius: 0,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(20),
+                      ),
+                      child: Container(
+                        width: double.infinity,
+                        color: imageBgColor,
+                        child: Hero(
+                          tag: item.image,
+                          child: Image.network(
+                            item.image,
+                            fit: BoxFit.contain,
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
+                              return Center(
+                                child: SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: primary,
+                                  ),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) => Icon(
+                              Icons.image_not_supported_outlined,
+                              color: descColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 4,
+                      right: 4,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () {
+                            setState(() {
+                              isFav = !isFav;
+                            });
+                            debugPrint(
+                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites", // under progress
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(4),
+                            child: Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color:
+                                    (isDarkTheme ? Colors.black : Colors.white)
+                                        .withValues(alpha: 0.75),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                isFav
+                                    ? Icons.favorite_rounded
+                                    : Icons.favorite_border_rounded,
+                                size: 16,
+                                color: isFav
+                                    ? Colors.redAccent
+                                    : (isDarkTheme
+                                          ? Colors.white70
+                                          : Colors.black54),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.name,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14.5,
+                        color: textColor,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      item.desc,
+                      style: TextStyle(fontSize: 11.5, color: descColor),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "\$${item.price}",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                            color: primary,
+                          ),
+                        ),
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () {
+                              debugPrint(
+                                "Added ${item.name} to cart",
+                              ); //under progress
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.all(7),
+                              decoration: BoxDecoration(
+                                color: primary,
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: primary.withValues(alpha: 0.35),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: const Icon(
+                                Icons.add_rounded,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
