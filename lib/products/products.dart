@@ -1,86 +1,7 @@
+import 'dart:convert';
+
 class CatalogModel {
-  static final products = [
-    Item(
-      id: "Codepur001",
-      name: "iPhone 12 Pro",
-      desc: "Apple iPhone 12th generation",
-      price: 999,
-      color: "#33505a",
-      image: "https://picsum.photos/id/160/800/800",
-    ),
-    Item(
-      id: "Codepur002",
-      name: "MacBook Air M1",
-      desc: "Apple M1 chip with 8-core CPU and 7-core GPU",
-      price: 899,
-      color: "#e0e2e1",
-      image: "https://picsum.photos/id/0/800/800",
-    ),
-    Item(
-      id: "Codepur003",
-      name: "PlayStation 5",
-      desc: "Sony Next-gen console with 4K UHD graphics",
-      price: 499,
-      color: "#ffffff",
-      image: "https://picsum.photos/id/96/800/800",
-    ),
-    Item(
-      id: "Codepur004",
-      name: "AirPods Pro",
-      desc: "Active Noise Cancellation for immersive sound",
-      price: 249,
-      color: "#f5f5f7",
-      image: "https://picsum.photos/id/211/800/800",
-    ),
-    Item(
-      id: "Codepur005",
-      name: "Apple Watch S7",
-      desc: "Always-on Retina display with ECG app",
-      price: 399,
-      color: "#1d1d1f",
-      image: "https://picsum.photos/id/175/800/800",
-    ),
-    Item(
-      id: "Codepur006",
-      name: "Sony WH-1000XM4",
-      desc: "Wireless Noise Canceling Overhead Headphones",
-      price: 348,
-      color: "#000000",
-      image: "https://picsum.photos/id/48/800/800",
-    ),
-    Item(
-      id: "Codepur007",
-      name: "iPad Air",
-      desc: "Stunning 10.9-inch Liquid Retina display",
-      price: 599,
-      color: "#82a1b1",
-      image: "https://picsum.photos/id/367/800/800",
-    ),
-    Item(
-      id: "Codepur008",
-      name: "Samsung S21 Ultra",
-      desc: "108MP pro-grade camera and 8K video",
-      price: 1199,
-      color: "#1f1f1f",
-      image: "https://picsum.photos/id/815/800/800",
-    ),
-    Item(
-      id: "Codepur009",
-      name: "Xbox Series X",
-      desc: "The fastest, most powerful Xbox ever",
-      price: 499,
-      color: "#101010",
-      image: "https://picsum.photos/id/1010/800/800",
-    ),
-    Item(
-      id: "Codepur010",
-      name: "Logitech MX Master 3",
-      desc: "Advanced Wireless Mouse for Mac and PC",
-      price: 99,
-      color: "#2b2b2b",
-      image: "https://picsum.photos/id/250/800/800",
-    ),
-  ];
+  static List<Item> items = [];
 }
 
 class Item {
@@ -99,4 +20,76 @@ class Item {
     required this.color,
     required this.image,
   });
+
+  Item copyWith({
+    String? id,
+    String? name,
+    String? desc,
+    num? price,
+    String? color,
+    String? image,
+  }) {
+    return Item(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      desc: desc ?? this.desc,
+      price: price ?? this.price,
+      color: color ?? this.color,
+      image: image ?? this.image,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'desc': desc,
+      'price': price,
+      'color': color,
+      'image': image,
+    };
+  }
+
+  factory Item.fromMap(Map<String, dynamic> map) {
+    return Item(
+      id: map['id'] ?? '',
+      name: map['name'] ?? '',
+      desc: map['desc'] ?? '',
+      price: map['price'] ?? 0,
+      color: map['color'] ?? '',
+      image: map['image'] ?? '',
+    );
+  }
+
+  String toJson() => json.encode(toMap());
+
+  factory Item.fromJson(String source) => Item.fromMap(json.decode(source));
+
+  @override
+  String toString() {
+    return 'Item(id: $id, name: $name, desc: $desc, price: $price, color: $color, image: $image)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is Item &&
+        other.id == id &&
+        other.name == name &&
+        other.desc == desc &&
+        other.price == price &&
+        other.color == color &&
+        other.image == image;
+  }
+
+  @override
+  int get hashCode {
+    return id.hashCode ^
+        name.hashCode ^
+        desc.hashCode ^
+        price.hashCode ^
+        color.hashCode ^
+        image.hashCode;
+  }
 }

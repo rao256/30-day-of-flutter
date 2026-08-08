@@ -23,19 +23,24 @@ class _HomePageState extends State<HomePage> {
     var catalogjs = await rootBundle.loadString("assets/data/data.json");
     final decodedData = jsonDecode(catalogjs);
     var productData = decodedData["products"];
-    print(productData);
+    CatalogModel.items = List.from(
+      productData,
+    ).map<Item>((item) => Item.fromMap(item)).toList();
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Catalog App")),
-      body: ListView.builder(
-        itemCount: CatalogModel.products.length,
-        itemBuilder: (context, index) {
-          return ProductWidget(item: CatalogModel.products[index]);
-        },
-      ),
+      body: (CatalogModel.items != null && CatalogModel.items.isNotEmpty)
+          ? ListView.builder(
+              itemCount: CatalogModel.items.length,
+              itemBuilder: (context, index) {
+                return ProductWidget(item: CatalogModel.items[index]);
+              },
+            )
+          : Center(child: CircularProgressIndicator.adaptive()),
       drawer: Mydrawar(),
     );
   }
