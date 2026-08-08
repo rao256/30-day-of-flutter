@@ -52,7 +52,7 @@ class Item {
 
   factory Item.fromMap(Map<String, dynamic> map) {
     return Item(
-      id: map['id'] ?? '',
+      id: (map['id'] ?? '').toString(),
       name: map['name'] ?? '',
       desc: map['desc'] ?? '',
       price: map['price'] ?? 0,

@@ -12,6 +12,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String? loadError;
+
   @override
   void initState() {
     super.initState();
@@ -19,13 +21,20 @@ class _HomePageState extends State<HomePage> {
   }
 
   loadData() async {
-    var catalogjs = await rootBundle.loadString("assets/data/data.json");
-    final decodedData = jsonDecode(catalogjs);
-    var productData = decodedData["products"];
-    CatalogModel.items = List.from(
-      productData,
-    ).map<Item>((item) => Item.fromMap(item)).toList();
-    setState(() {});
+    try {
+      var catalogjs = await rootBundle.loadString("assets/data/data.json");
+      final decodedData = jsonDecode(catalogjs);
+      var productData = decodedData["products"];
+      CatalogModel.items = List.from(
+        productData,
+      ).map<Item>((item) => Item.fromMap(item)).toList();
+      loadError = null;
+    } catch (e, st) {
+      debugPrint("LOAD ERROR: $e");
+      debugPrint("$st");
+      loadError = e.toString();
+    }
+    if (mounted) setState(() {});
   }
 
   @override
@@ -53,7 +62,6 @@ class _HomePageState extends State<HomePage> {
               onRefresh: () async => loadData(),
               child: CustomScrollView(
                 slivers: [
-                  // Small heading / greeting section
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
@@ -106,6 +114,45 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ],
+              ),
+            )
+          : loadError != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.error_outline_rounded,
+                      color: Colors.redAccent,
+                      size: 40,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      "Failed to load products",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        color: isDarkTheme ? Colors.white : Colors.black,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      loadError!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey.shade500,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: loadData,
+                      child: const Text("Retry"),
+                    ),
+                  ],
+                ),
               ),
             )
           : Center(
@@ -228,7 +275,7 @@ class _ProductCardState extends State<_ProductCard> {
                               isFav = !isFav;
                             });
                             debugPrint(
-                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites", // under progress
+                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites", //under progress
                             );
                           },
                           child: Padding(

@@ -1,15 +1,23 @@
 {
     "products": [
         {
-            "id": "Codepur001",
-            "name": "iPhone 12 Pro",
-            "desc": "Apple iPhone 12th generation",
-            "price": 999,
-            "color": "#33505a",
+            "id": 1,
+            "name": "iPhone 15 Pro Max",
+            "desc": "A17 Pro chip with titanium design",
+            "price": 1199,
+            "color": "#3a3a3c",
             "image": "https://picsum.photos/id/160/800/800"
         },
         {
-            "id": "Codepur002",
+            "id": 2,
+            "name": "iPhone 14",
+            "desc": "Advanced dual-camera system",
+            "price": 799,
+            "color": "#2c2c2e",
+            "image": "https://picsum.photos/id/26/800/800"
+        },
+        {
+            "id": 3,
             "name": "MacBook Air M1",
             "desc": "Apple M1 chip with 8-core CPU and 7-core GPU",
             "price": 899,
@@ -17,7 +25,23 @@
             "image": "https://picsum.photos/id/0/800/800"
         },
         {
-            "id": "Codepur003",
+            "id": 4,
+            "name": "MacBook Pro 16 M3",
+            "desc": "Supercharged for pros with M3 Pro chip",
+            "price": 2499,
+            "color": "#1c1c1e",
+            "image": "https://picsum.photos/id/42/800/800"
+        },
+        {
+            "id": 5,
+            "name": "iMac 24-inch",
+            "desc": "Strikingly thin design in vibrant colors",
+            "price": 1299,
+            "color": "#5ac8fa",
+            "image": "https://picsum.photos/id/60/800/800"
+        },
+        {
+            "id": 6,
             "name": "PlayStation 5",
             "desc": "Sony Next-gen console with 4K UHD graphics",
             "price": 499,
@@ -25,47 +49,15 @@
             "image": "https://picsum.photos/id/96/800/800"
         },
         {
-            "id": "Codepur004",
-            "name": "AirPods Pro",
-            "desc": "Active Noise Cancellation for immersive sound",
-            "price": 249,
-            "color": "#f5f5f7",
-            "image": "https://picsum.photos/id/211/800/800"
+            "id": 7,
+            "name": "PlayStation 5 Pro",
+            "desc": "Enhanced performance for next-gen gaming",
+            "price": 699,
+            "color": "#f2f2f2",
+            "image": "https://picsum.photos/id/97/800/800"
         },
         {
-            "id": "Codepur005",
-            "name": "Apple Watch S7",
-            "desc": "Always-on Retina display with ECG app",
-            "price": 399,
-            "color": "#1d1d1f",
-            "image": "https://picsum.photos/id/175/800/800"
-        },
-        {
-            "id": "Codepur006",
-            "name": "Sony WH-1000XM4",
-            "desc": "Wireless Noise Canceling Overhead Headphones",
-            "price": 348,
-            "color": "#000000",
-            "image": "https://picsum.photos/id/48/800/800"
-        },
-        {
-            "id": "Codepur007",
-            "name": "iPad Air",
-            "desc": "Stunning 10.9-inch Liquid Retina display",
-            "price": 599,
-            "color": "#82a1b1",
-            "image": "https://picsum.photos/id/367/800/800"
-        },
-        {
-            "id": "Codepur008",
-            "name": "Samsung S21 Ultra",
-            "desc": "108MP pro-grade camera and 8K video",
-            "price": 1199,
-            "color": "#1f1f1f",
-            "image": "https://picsum.photos/id/815/800/800"
-        },
-        {
-            "id": "Codepur009",
+            "id": 8,
             "name": "Xbox Series X",
             "desc": "The fastest, most powerful Xbox ever",
             "price": 499,
@@ -73,12 +65,340 @@
             "image": "https://picsum.photos/id/1010/800/800"
         },
         {
-            "id": "Codepur010",
-            "name": "Logitech MX Master 3",
+            "id": 9,
+            "name": "Xbox Series S",
+            "desc": "Compact all-digital gaming console",
+            "price": 299,
+            "color": "#e8e8e8",
+            "image": "https://picsum.photos/id/1011/800/800"
+        },
+        {
+            "id": 10,
+            "name": "Nintendo Switch OLED",
+            "desc": "Vivid 7-inch OLED screen for handheld play",
+            "price": 349,
+            "color": "#c8342d",
+            "image": "https://picsum.photos/id/111/800/800"
+        },
+        {
+            "id": 11,
+            "name": "AirPods Pro",
+            "desc": "Active Noise Cancellation for immersive sound",
+            "price": 249,
+            "color": "#f5f5f7",
+            "image": "https://picsum.photos/id/211/800/800"
+        },
+        {
+            "id": 12,
+            "name": "AirPods Max",
+            "desc": "High-fidelity over-ear headphones",
+            "price": 549,
+            "color": "#8e8e93",
+            "image": "https://picsum.photos/id/212/800/800"
+        },
+        {
+            "id": 13,
+            "name": "Sony WH-1000XM4",
+            "desc": "Wireless Noise Canceling Overhead Headphones",
+            "price": 348,
+            "color": "#000000",
+            "image": "https://picsum.photos/id/48/800/800"
+        },
+        {
+            "id": 14,
+            "name": "Bose QuietComfort 45",
+            "desc": "Premium noise cancelling headphones",
+            "price": 329,
+            "color": "#2f2f2f",
+            "image": "https://picsum.photos/id/49/800/800"
+        },
+        {
+            "id": 15,
+            "name": "JBL Flip 6",
+            "desc": "Portable waterproof Bluetooth speaker",
+            "price": 129,
+            "color": "#1a73e8",
+            "image": "https://picsum.photos/id/50/800/800"
+        },
+        {
+            "id": 16,
+            "name": "Apple Watch S9",
+            "desc": "Always-on Retina display with ECG app",
+            "price": 399,
+            "color": "#1d1d1f",
+            "image": "https://picsum.photos/id/175/800/800"
+        },
+        {
+            "id": 17,
+            "name": "Apple Watch Ultra 2",
+            "desc": "Rugged titanium case for extreme adventures",
+            "price": 799,
+            "color": "#d9822b",
+            "image": "https://picsum.photos/id/176/800/800"
+        },
+        {
+            "id": 18,
+            "name": "Samsung Galaxy Watch 6",
+            "desc": "Advanced health tracking on your wrist",
+            "price": 329,
+            "color": "#3a3a3c",
+            "image": "https://picsum.photos/id/177/800/800"
+        },
+        {
+            "id": 19,
+            "name": "iPad Air",
+            "desc": "Stunning 10.9-inch Liquid Retina display",
+            "price": 599,
+            "color": "#82a1b1",
+            "image": "https://picsum.photos/id/367/800/800"
+        },
+        {
+            "id": 20,
+            "name": "iPad Pro 12.9",
+            "desc": "Superfast M2 chip with Liquid Retina XDR",
+            "price": 1099,
+            "color": "#e3e3e3",
+            "image": "https://picsum.photos/id/368/800/800"
+        },
+        {
+            "id": 21,
+            "name": "iPad Mini",
+            "desc": "Big potential in a compact design",
+            "price": 499,
+            "color": "#f0e6d8",
+            "image": "https://picsum.photos/id/369/800/800"
+        },
+        {
+            "id": 22,
+            "name": "Samsung Galaxy Tab S9",
+            "desc": "Immersive Dynamic AMOLED 2X display",
+            "price": 799,
+            "color": "#1f1f1f",
+            "image": "https://picsum.photos/id/370/800/800"
+        },
+        {
+            "id": 23,
+            "name": "Samsung Galaxy S24 Ultra",
+            "desc": "200MP pro-grade camera and titanium frame",
+            "price": 1299,
+            "color": "#1f1f1f",
+            "image": "https://picsum.photos/id/815/800/800"
+        },
+        {
+            "id": 24,
+            "name": "Samsung Galaxy S23",
+            "desc": "Nightography camera for stunning low-light shots",
+            "price": 799,
+            "color": "#7d7d7d",
+            "image": "https://picsum.photos/id/816/800/800"
+        },
+        {
+            "id": 25,
+            "name": "Google Pixel 8 Pro",
+            "desc": "AI-powered camera with Magic Editor",
+            "price": 999,
+            "color": "#3c4043",
+            "image": "https://picsum.photos/id/817/800/800"
+        },
+        {
+            "id": 26,
+            "name": "OnePlus 12",
+            "desc": "Flagship killer with Hasselblad camera",
+            "price": 799,
+            "color": "#0b0b0b",
+            "image": "https://picsum.photos/id/818/800/800"
+        },
+        {
+            "id": 27,
+            "name": "Logitech MX Master 3S",
             "desc": "Advanced Wireless Mouse for Mac and PC",
             "price": 99,
             "color": "#2b2b2b",
             "image": "https://picsum.photos/id/250/800/800"
+        },
+        {
+            "id": 28,
+            "name": "Logitech MX Keys",
+            "desc": "Advanced wireless illuminated keyboard",
+            "price": 109,
+            "color": "#1c1c1c",
+            "image": "https://picsum.photos/id/251/800/800"
+        },
+        {
+            "id": 29,
+            "name": "Razer DeathAdder V3",
+            "desc": "Ergonomic esports gaming mouse",
+            "price": 69,
+            "color": "#0a0a0a",
+            "image": "https://picsum.photos/id/252/800/800"
+        },
+        {
+            "id": 30,
+            "name": "Keychron K8 Pro",
+            "desc": "Wireless mechanical keyboard",
+            "price": 119,
+            "color": "#e8e8e8",
+            "image": "https://picsum.photos/id/253/800/800"
+        },
+        {
+            "id": 31,
+            "name": "Dell UltraSharp 27",
+            "desc": "4K USB-C monitor with color accuracy",
+            "price": 649,
+            "color": "#4a4a4a",
+            "image": "https://picsum.photos/id/260/800/800"
+        },
+        {
+            "id": 32,
+            "name": "LG UltraGear 27GP",
+            "desc": "QHD gaming monitor with 165Hz refresh rate",
+            "price": 399,
+            "color": "#1a1a1a",
+            "image": "https://picsum.photos/id/261/800/800"
+        },
+        {
+            "id": 33,
+            "name": "Samsung Odyssey G9",
+            "desc": "Curved ultrawide gaming monitor",
+            "price": 1299,
+            "color": "#0d0d0d",
+            "image": "https://picsum.photos/id/262/800/800"
+        },
+        {
+            "id": 34,
+            "name": "GoPro Hero 12",
+            "desc": "Waterproof action camera with HyperSmooth",
+            "price": 399,
+            "color": "#0a5c8a",
+            "image": "https://picsum.photos/id/300/800/800"
+        },
+        {
+            "id": 35,
+            "name": "DJI Mini 4 Pro",
+            "desc": "Lightweight drone with 4K HDR video",
+            "price": 759,
+            "color": "#1e1e1e",
+            "image": "https://picsum.photos/id/301/800/800"
+        },
+        {
+            "id": 36,
+            "name": "Canon EOS R6 Mark II",
+            "desc": "Full-frame mirrorless camera",
+            "price": 2499,
+            "color": "#1a1a1a",
+            "image": "https://picsum.photos/id/302/800/800"
+        },
+        {
+            "id": 37,
+            "name": "Sony A7 IV",
+            "desc": "Hybrid full-frame mirrorless camera",
+            "price": 2499,
+            "color": "#2b2b2b",
+            "image": "https://picsum.photos/id/303/800/800"
+        },
+        {
+            "id": 38,
+            "name": "Kindle Paperwhite",
+            "desc": "Waterproof e-reader with adjustable warm light",
+            "price": 149,
+            "color": "#0f0f0f",
+            "image": "https://picsum.photos/id/310/800/800"
+        },
+        {
+            "id": 39,
+            "name": "Amazon Echo Dot 5",
+            "desc": "Smart speaker with Alexa",
+            "price": 49,
+            "color": "#5c5c5c",
+            "image": "https://picsum.photos/id/311/800/800"
+        },
+        {
+            "id": 40,
+            "name": "Google Nest Hub",
+            "desc": "Smart display for your home",
+            "price": 99,
+            "color": "#e8e4dc",
+            "image": "https://picsum.photos/id/312/800/800"
+        },
+        {
+            "id": 41,
+            "name": "Apple TV 4K",
+            "desc": "The best way to stream on your TV",
+            "price": 129,
+            "color": "#1c1c1c",
+            "image": "https://picsum.photos/id/313/800/800"
+        },
+        {
+            "id": 42,
+            "name": "Anker PowerCore 20000",
+            "desc": "High-capacity portable power bank",
+            "price": 55,
+            "color": "#2f2f2f",
+            "image": "https://picsum.photos/id/320/800/800"
+        },
+        {
+            "id": 43,
+            "name": "Belkin 3-in-1 Wireless Charger",
+            "desc": "Charge iPhone, Watch and AirPods together",
+            "price": 149,
+            "color": "#f0f0f0",
+            "image": "https://picsum.photos/id/321/800/800"
+        },
+        {
+            "id": 44,
+            "name": "Samsung T7 Portable SSD",
+            "desc": "1TB high-speed external storage",
+            "price": 129,
+            "color": "#3a3a3c",
+            "image": "https://picsum.photos/id/322/800/800"
+        },
+        {
+            "id": 45,
+            "name": "SanDisk Extreme Pro SD",
+            "desc": "High-speed memory card for creators",
+            "price": 45,
+            "color": "#c0392b",
+            "image": "https://picsum.photos/id/323/800/800"
+        },
+        {
+            "id": 46,
+            "name": "Fitbit Charge 6",
+            "desc": "Advanced fitness and health tracker",
+            "price": 159,
+            "color": "#1d1d1d",
+            "image": "https://picsum.photos/id/330/800/800"
+        },
+        {
+            "id": 47,
+            "name": "Garmin Forerunner 265",
+            "desc": "GPS running smartwatch with AMOLED display",
+            "price": 449,
+            "color": "#2b2b2b",
+            "image": "https://picsum.photos/id/331/800/800"
+        },
+        {
+            "id": 48,
+            "name": "Ring Video Doorbell",
+            "desc": "See, hear, and speak to visitors",
+            "price": 99,
+            "color": "#0d0d0d",
+            "image": "https://picsum.photos/id/332/800/800"
+        },
+        {
+            "id": 49,
+            "name": "Philips Hue Starter Kit",
+            "desc": "Smart LED lighting system",
+            "price": 199,
+            "color": "#f5c542",
+            "image": "https://picsum.photos/id/333/800/800"
+        },
+        {
+            "id": 50,
+            "name": "Roomba j7+",
+            "desc": "Self-emptying robot vacuum",
+            "price": 799,
+            "color": "#2b2b2b",
+            "image": "https://picsum.photos/id/334/800/800"
         }
     ]
 }

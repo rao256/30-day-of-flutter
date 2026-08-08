@@ -1,106 +1,290 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class Mydrawar extends StatelessWidget {
+class Mydrawar extends StatefulWidget {
+  const Mydrawar({super.key});
+
+  @override
+  State<Mydrawar> createState() => _MydrawarState();
+}
+
+class _MydrawarState extends State<Mydrawar> {
+  String selected = 'Home';
+
+  static const Color bgColor = Color(0xFF004D40);
+  static const Color accentColor = Color(0xFF26A69A);
+  final Color iconColor = Colors.white;
+
   final TextStyle textStyle = const TextStyle(
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 15.5,
+    fontWeight: FontWeight.w500,
   );
-  final Color iconColor = Colors.white;
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: const Color(0xFF004D40),
-      width: 260,
-      elevation: 100,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          const UserAccountsDrawerHeader(
-            decoration: BoxDecoration(color: Color(0xFF004D40)),
-            accountName: Padding(
-              padding: EdgeInsets.only(top: 10),
+      backgroundColor: bgColor,
+      width: 270,
+      elevation: 6,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.horizontal(right: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: accentColor, width: 2),
+                    ),
+                    child: const CircleAvatar(
+                      radius: 30,
+                      backgroundImage: AssetImage("assets/images/login.png"),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Hi Rao",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          "rao@gmail.com",
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.7),
+                            fontSize: 12.5,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Divider(
+              color: Colors.white.withValues(alpha: 0.12),
+              thickness: 1,
+              height: 1,
+              indent: 20,
+              endIndent: 20,
+            ),
+
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                children: [
+                  _drawerTile(
+                    icon: CupertinoIcons.home,
+                    label: 'Home',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                  _drawerTile(
+                    icon: CupertinoIcons.square_grid_2x2,
+                    label: 'Categories',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                  _drawerTile(
+                    icon: CupertinoIcons.sparkles,
+                    label: 'New Arrivals',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+
+                  _sectionDivider(),
+
+                  _drawerTile(
+                    icon: CupertinoIcons.cart,
+                    label: 'My Cart',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                  _drawerTile(
+                    icon: CupertinoIcons.bag,
+                    label: 'My Orders',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                  _drawerTile(
+                    icon: CupertinoIcons.heart,
+                    label: 'Wishlist',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+
+                  _sectionDivider(),
+
+                  _drawerTile(
+                    icon: CupertinoIcons.info_circle,
+                    label: 'About Us',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                  _drawerTile(
+                    icon: CupertinoIcons.phone,
+                    label: 'Contact Support',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+
+                  _sectionDivider(),
+
+                  _drawerTile(
+                    icon: CupertinoIcons.settings,
+                    label: 'Settings',
+                    onTap: () {
+                      // under progress
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            Divider(
+              color: Colors.white.withValues(alpha: 0.12),
+              thickness: 1,
+              height: 1,
+              indent: 20,
+              endIndent: 20,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () {
+                    // under progress
+                  },
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.logout_rounded,
+                          color: Colors.redAccent,
+                          size: 22,
+                        ),
+                        SizedBox(width: 16),
+                        Text(
+                          'Logout',
+                          style: TextStyle(
+                            color: Colors.redAccent,
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14, top: 2),
               child: Text(
-                "Hi Rao",
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                "v1.0.0",
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.35),
+                  fontSize: 11,
+                ),
               ),
             ),
-            accountEmail: Padding(
-              padding: EdgeInsets.only(bottom: 0),
-              child: Text("rao@gmail.com"),
-            ),
-            currentAccountPicture: Padding(
-              padding: EdgeInsets.all(0),
-              child: CircleAvatar(
-                backgroundImage: AssetImage("assets/images/login.png"),
-              ),
-            ),
-          ),
-
-          ListTile(
-            leading: Icon(CupertinoIcons.home, color: iconColor),
-            title: Text('Home', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(CupertinoIcons.square_grid_2x2, color: iconColor),
-            title: Text('Categories', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(CupertinoIcons.sparkles, color: iconColor),
-            title: Text('New Arrivals', style: textStyle),
-            onTap: () {},
-          ),
-
-          const Divider(color: Colors.white24, thickness: 1),
-          ListTile(
-            leading: Icon(CupertinoIcons.cart, color: iconColor),
-            title: Text('My Cart', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(CupertinoIcons.bag, color: iconColor),
-            title: Text('My Orders', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(CupertinoIcons.heart, color: iconColor),
-            title: Text('Wishlist', style: textStyle),
-            onTap: () {},
-          ),
-
-          const Divider(color: Colors.white24, thickness: 1),
-          ListTile(
-            leading: Icon(CupertinoIcons.info_circle, color: iconColor),
-            title: Text('About Us', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: Icon(CupertinoIcons.phone, color: iconColor),
-            title: Text('Contact Support', style: textStyle),
-            onTap: () {},
-          ),
-
-          const Divider(color: Colors.white24, thickness: 1),
-          ListTile(
-            leading: Icon(CupertinoIcons.settings, color: iconColor),
-            title: Text('Settings', style: textStyle),
-            onTap: () {},
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout, color: Colors.redAccent),
-            title: const Text(
-              'Logout',
-              style: TextStyle(color: Colors.redAccent, fontSize: 16),
-            ),
-            onTap: () {},
-          ),
-
-          const SizedBox(height: 20),
-        ],
+          ],
+        ),
       ),
     );
   }
+
+  Widget _drawerTile({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    final bool isSelected = selected == label;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      child: Material(
+        color: isSelected
+            ? accentColor.withValues(alpha: 0.18)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            setState(() {
+              selected = label;
+            });
+            onTap();
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            child: Row(
+              children: [
+                Icon(
+                  icon,
+                  color: isSelected ? accentColor : iconColor,
+                  size: 21,
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  label,
+                  style: textStyle.copyWith(
+                    color: isSelected ? accentColor : Colors.white,
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+                if (isSelected) ...[
+                  const Spacer(),
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: accentColor,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionDivider() => Divider(
+    color: Colors.white.withValues(alpha: 0.1),
+    thickness: 1,
+    height: 22,
+    indent: 20,
+    endIndent: 20,
+  );
 }
