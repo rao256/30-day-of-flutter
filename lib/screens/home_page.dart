@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:practice/products/products.dart';
+import 'package:practice/screens/routes.dart';
 import 'package:practice/widgets/drawar.dart';
 
 class HomePage extends StatefulWidget {
@@ -200,7 +202,7 @@ class _ProductCardState extends State<_ProductCard> {
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          debugPrint("hello world");
+          Navigator.pushNamed(context, MyRoute.detailpage, arguments: item);
         },
         borderRadius: BorderRadius.circular(20),
         splashColor: primary.withValues(alpha: 0.08),
@@ -239,23 +241,20 @@ class _ProductCardState extends State<_ProductCard> {
                         color: imageBgColor,
                         child: Hero(
                           tag: item.image,
-                          child: Image.network(
-                            item.image,
+                          child: CachedNetworkImage(
+                            imageUrl: item.image,
                             fit: BoxFit.contain,
-                            loadingBuilder: (context, child, progress) {
-                              if (progress == null) return child;
-                              return Center(
-                                child: SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: primary,
-                                  ),
+                            placeholder: (context, url) => Center(
+                              child: SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: primary,
                                 ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) => Icon(
+                              ),
+                            ),
+                            errorWidget: (context, url, error) => Icon(
                               Icons.image_not_supported_outlined,
                               color: descColor,
                             ),
@@ -274,8 +273,9 @@ class _ProductCardState extends State<_ProductCard> {
                             setState(() {
                               isFav = !isFav;
                             });
+                            // TODO: yahan favorites list / wishlist update kro
                             debugPrint(
-                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites", //under progress
+                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites",
                             );
                           },
                           child: Padding(
@@ -307,7 +307,6 @@ class _ProductCardState extends State<_ProductCard> {
                   ],
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
                 child: Column(
@@ -347,9 +346,8 @@ class _ProductCardState extends State<_ProductCard> {
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
                             onTap: () {
-                              debugPrint(
-                                "Added ${item.name} to cart",
-                              ); //under progress
+                              // TODO: add-to-cart logic yahan likho
+                              debugPrint("Added ${item.name} to cart");
                             },
                             child: Container(
                               padding: const EdgeInsets.all(7),

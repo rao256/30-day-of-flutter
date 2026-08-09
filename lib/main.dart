@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:practice/products/products.dart';
+import 'package:practice/screens/deatil.dart';
+import 'package:practice/screens/fav.dart';
 import 'package:practice/screens/home_page.dart';
 import 'package:practice/screens/login_page.dart';
 import 'package:practice/screens/routes.dart';
@@ -22,6 +25,11 @@ class MyApp extends StatelessWidget {
       routes: {
         MyRoute.loginpage: (context) => LoginPage(),
         MyRoute.homepage: (context) => HomePage(),
+        MyRoute.favpage: (context) => FavPage(),
+        MyRoute.detailpage: (context) {
+          final item = ModalRoute.of(context)!.settings.arguments as Item;
+          return DetailPage(item: item);
+        },
       },
     );
   }
