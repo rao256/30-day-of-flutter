@@ -42,7 +42,6 @@ class _DetailPageState extends State<DetailPage> {
           slivers: [
             SliverAppBar(
               expandedHeight: 340,
-
               pinned: true,
               backgroundColor: Colors.transparent,
               elevation: 0,
@@ -58,12 +57,23 @@ class _DetailPageState extends State<DetailPage> {
                 Padding(
                   padding: const EdgeInsets.all(8),
                   child: _circleIconButton(
-                    icon: isFav
+                    icon: favoriteItems.contains(item)
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    iconColor: isFav ? Colors.redAccent : null,
+                    iconColor: favoriteItems.contains(item)
+                        ? Colors.redAccent
+                        : null,
+
                     isDarkTheme: isDarkTheme,
-                    onTap: () => setState(() => isFav = !isFav),
+                    onTap: () {
+                      setState(() {
+                        if (favoriteItems.contains(item)) {
+                          favoriteItems.remove(item);
+                        } else {
+                          favoriteItems.add(item);
+                        }
+                      });
+                    },
                   ),
                 ),
               ],

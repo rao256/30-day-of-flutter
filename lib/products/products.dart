@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+List<Item> favoriteItems = [];
+
 class CatalogModel {
   static List<Item> items = [];
 }

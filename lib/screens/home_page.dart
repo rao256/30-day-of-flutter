@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:practice/products/products.dart';
+import 'package:practice/screens/fav.dart';
 import 'package:practice/screens/routes.dart';
 import 'package:practice/widgets/drawar.dart';
 
@@ -183,8 +184,6 @@ class _ProductCard extends StatefulWidget {
 }
 
 class _ProductCardState extends State<_ProductCard> {
-  bool isFav = false;
-
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
@@ -271,12 +270,12 @@ class _ProductCardState extends State<_ProductCard> {
                           customBorder: const CircleBorder(),
                           onTap: () {
                             setState(() {
-                              isFav = !isFav;
+                              if (favoriteItems.contains(item)) {
+                                favoriteItems.remove(item);
+                              } else {
+                                favoriteItems.add(item);
+                              }
                             });
-                            // TODO: yahan favorites list / wishlist update kro
-                            debugPrint(
-                              "${item.name} ${isFav ? 'added to' : 'removed from'} favorites",
-                            );
                           },
                           child: Padding(
                             padding: const EdgeInsets.all(4),
@@ -289,11 +288,11 @@ class _ProductCardState extends State<_ProductCard> {
                                 shape: BoxShape.circle,
                               ),
                               child: Icon(
-                                isFav
+                                favoriteItems.contains(item)
                                     ? Icons.favorite_rounded
                                     : Icons.favorite_border_rounded,
                                 size: 16,
-                                color: isFav
+                                color: favoriteItems.contains(item)
                                     ? Colors.redAccent
                                     : (isDarkTheme
                                           ? Colors.white70

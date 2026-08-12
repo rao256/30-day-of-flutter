@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:practice/screens/routes.dart';
 
 class Mydrawar extends StatefulWidget {
   const Mydrawar({super.key});
@@ -94,21 +95,24 @@ class _MydrawarState extends State<Mydrawar> {
                     icon: CupertinoIcons.home,
                     label: 'Home',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.homepage);
                     },
                   ),
                   _drawerTile(
                     icon: CupertinoIcons.square_grid_2x2,
                     label: 'Categories',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.catagoriespage);
                     },
                   ),
                   _drawerTile(
                     icon: CupertinoIcons.sparkles,
                     label: 'New Arrivals',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.newarrivalspage);
                     },
                   ),
 
@@ -118,21 +122,24 @@ class _MydrawarState extends State<Mydrawar> {
                     icon: CupertinoIcons.cart,
                     label: 'My Cart',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.cartpage);
                     },
                   ),
                   _drawerTile(
                     icon: CupertinoIcons.bag,
                     label: 'My Orders',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.orderpage);
                     },
                   ),
                   _drawerTile(
                     icon: CupertinoIcons.heart,
                     label: 'Wishlist',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.favpage);
                     },
                   ),
 
@@ -142,14 +149,16 @@ class _MydrawarState extends State<Mydrawar> {
                     icon: CupertinoIcons.info_circle,
                     label: 'About Us',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.aboutpage);
                     },
                   ),
                   _drawerTile(
                     icon: CupertinoIcons.phone,
                     label: 'Contact Support',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.contactpage);
                     },
                   ),
 
@@ -159,7 +168,8 @@ class _MydrawarState extends State<Mydrawar> {
                     icon: CupertinoIcons.settings,
                     label: 'Settings',
                     onTap: () {
-                      // under progress
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, MyRoute.settingpage);
                     },
                   ),
                 ],
@@ -180,7 +190,8 @@ class _MydrawarState extends State<Mydrawar> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(14),
                   onTap: () {
-                    // under progress
+                    Navigator.pop(context);
+                    Navigator.pushNamed(context, MyRoute.loginpage);
                   },
                   child: const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
