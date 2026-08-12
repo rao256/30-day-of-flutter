@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:practice/products/products.dart';
-import 'package:practice/screens/fav.dart';
 import 'package:practice/screens/routes.dart';
 import 'package:practice/widgets/drawar.dart';
 
