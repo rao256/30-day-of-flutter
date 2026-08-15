@@ -14,7 +14,6 @@ class DetailPage extends StatefulWidget {
 
 class _DetailPageState extends State<DetailPage> {
   int quantity = 1;
-  bool isFav = false;
   bool isAddedToCart = false;
 
   @override
@@ -40,6 +39,7 @@ class _DetailPageState extends State<DetailPage> {
         extendBodyBehindAppBar: true,
         body: CustomScrollView(
           slivers: [
+            // ---------- Image header ----------
             SliverAppBar(
               expandedHeight: 340,
               pinned: true,
@@ -56,23 +56,18 @@ class _DetailPageState extends State<DetailPage> {
               actions: [
                 Padding(
                   padding: const EdgeInsets.all(8),
-                  child: _circleIconButton(
-                    icon: favoriteItems.contains(item)
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    iconColor: favoriteItems.contains(item)
-                        ? Colors.redAccent
-                        : null,
-
-                    isDarkTheme: isDarkTheme,
-                    onTap: () {
-                      setState(() {
-                        if (favoriteItems.contains(item)) {
-                          favoriteItems.remove(item);
-                        } else {
-                          favoriteItems.add(item);
-                        }
-                      });
+                  child: ValueListenableBuilder<List<Item>>(
+                    valueListenable: favoriteItems,
+                    builder: (context, favs, _) {
+                      final isFav = favs.contains(item);
+                      return _circleIconButton(
+                        icon: isFav
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        iconColor: isFav ? Colors.redAccent : null,
+                        isDarkTheme: isDarkTheme,
+                        onTap: () => toggleFavorite(item),
+                      );
                     },
                   ),
                 ),
@@ -98,6 +93,8 @@ class _DetailPageState extends State<DetailPage> {
                 ),
               ),
             ),
+
+            // ---------- Details ----------
             SliverToBoxAdapter(
               child: Container(
                 decoration: BoxDecoration(
@@ -154,6 +151,8 @@ class _DetailPageState extends State<DetailPage> {
                       ),
                     ),
                     const SizedBox(height: 22),
+
+                    // ---------- Quantity selector ----------
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -206,6 +205,8 @@ class _DetailPageState extends State<DetailPage> {
                       ],
                     ),
                     const SizedBox(height: 22),
+
+                    // ---------- Contact seller ----------
                     Material(
                       color: Colors.transparent,
                       child: InkWell(
@@ -275,11 +276,14 @@ class _DetailPageState extends State<DetailPage> {
             ),
           ],
         ),
+
+        // ---------- Bottom action bar ----------
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Row(
               children: [
+                // Add to cart (plus icon button)
                 Material(
                   color: Colors.transparent,
                   child: InkWell(
@@ -318,6 +322,8 @@ class _DetailPageState extends State<DetailPage> {
                   ),
                 ),
                 const SizedBox(width: 12),
+
+                // Buy now
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () => _showBuyNowSheet(context, item),

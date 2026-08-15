@@ -1,9 +1,20 @@
+import 'package:flutter/foundation.dart';
 import 'dart:convert';
-
-List<Item> favoriteItems = [];
 
 class CatalogModel {
   static List<Item> items = [];
+}
+
+final ValueNotifier<List<Item>> favoriteItems = ValueNotifier<List<Item>>([]);
+
+void toggleFavorite(Item item) {
+  final updated = List<Item>.from(favoriteItems.value);
+  if (updated.contains(item)) {
+    updated.remove(item);
+  } else {
+    updated.add(item);
+  }
+  favoriteItems.value = updated;
 }
 
 class Item {

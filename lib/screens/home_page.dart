@@ -103,7 +103,7 @@ class _HomePageState extends State<HomePage> {
                             crossAxisCount: 2,
                             mainAxisSpacing: 18,
                             crossAxisSpacing: 16,
-                            childAspectRatio: 0.62,
+                            childAspectRatio: 0.58,
                           ),
                       delegate: SliverChildBuilderDelegate((context, index) {
                         final item = CatalogModel.items[index];
@@ -183,6 +183,8 @@ class _ProductCard extends StatefulWidget {
 }
 
 class _ProductCardState extends State<_ProductCard> {
+  bool isAddedToCart = false;
+
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
@@ -263,43 +265,43 @@ class _ProductCardState extends State<_ProductCard> {
                     Positioned(
                       top: 4,
                       right: 4,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () {
-                            setState(() {
-                              if (favoriteItems.contains(item)) {
-                                favoriteItems.remove(item);
-                              } else {
-                                favoriteItems.add(item);
-                              }
-                            });
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Container(
-                              padding: const EdgeInsets.all(6),
-                              decoration: BoxDecoration(
-                                color:
-                                    (isDarkTheme ? Colors.black : Colors.white)
-                                        .withValues(alpha: 0.75),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                favoriteItems.contains(item)
-                                    ? Icons.favorite_rounded
-                                    : Icons.favorite_border_rounded,
-                                size: 16,
-                                color: favoriteItems.contains(item)
-                                    ? Colors.redAccent
-                                    : (isDarkTheme
-                                          ? Colors.white70
-                                          : Colors.black54),
+                      child: ValueListenableBuilder<List<Item>>(
+                        valueListenable: favoriteItems,
+                        builder: (context, favs, _) {
+                          final isFav = favs.contains(item);
+                          return Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: () => toggleFavorite(item),
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: Container(
+                                  padding: const EdgeInsets.all(6),
+                                  decoration: BoxDecoration(
+                                    color:
+                                        (isDarkTheme
+                                                ? Colors.black
+                                                : Colors.white)
+                                            .withValues(alpha: 0.75),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    isFav
+                                        ? Icons.favorite_rounded
+                                        : Icons.favorite_border_rounded,
+                                    size: 16,
+                                    color: isFav
+                                        ? Colors.redAccent
+                                        : (isDarkTheme
+                                              ? Colors.white70
+                                              : Colors.black54),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
                     ),
                   ],
@@ -327,43 +329,93 @@ class _ProductCardState extends State<_ProductCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    const SizedBox(height: 6),
+                    Text(
+                      "\$${item.price}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        color: primary,
+                      ),
+                    ),
                     const SizedBox(height: 10),
+
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "\$${item.price}",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 16,
-                            color: primary,
-                          ),
-                        ),
                         Material(
                           color: Colors.transparent,
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
                             onTap: () {
-                              // TODO: add-to-cart logic yahan likho
-                              debugPrint("Added ${item.name} to cart");
+                              setState(() => isAddedToCart = true);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text("Added ${item.name} to cart"),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                              Future.delayed(const Duration(seconds: 2), () {
+                                if (mounted) {
+                                  setState(() => isAddedToCart = false);
+                                }
+                              });
                             },
-                            child: Container(
-                              padding: const EdgeInsets.all(7),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
+                              padding: const EdgeInsets.all(9),
                               decoration: BoxDecoration(
-                                color: primary,
+                                color: isAddedToCart
+                                    ? primary
+                                    : primary.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: primary.withValues(alpha: 0.35),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 3),
-                                  ),
-                                ],
                               ),
-                              child: const Icon(
-                                Icons.add_rounded,
-                                color: Colors.white,
-                                size: 18,
+                              child: Icon(
+                                isAddedToCart
+                                    ? Icons.check_rounded
+                                    : Icons.add_shopping_cart_rounded,
+                                color: isAddedToCart ? Colors.white : primary,
+                                size: 16,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(10),
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  MyRoute.detailpage,
+                                  arguments: item,
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 9,
+                                ),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: primary,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: primary.withValues(alpha: 0.35),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: const Text(
+                                  "Buy Now",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
