@@ -16,11 +16,6 @@ class Cartpage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(title: const Text('My Cart'), centerTitle: true),
-
-      // Bottom total bar lives INSIDE the body's Column (not in the
-      // bottomNavigationBar slot) — this avoids a Flutter layout bug
-      // where an unbounded bottomNavigationBar height pushes the
-      // SnackBar off screen.
       body: Column(
         children: [
           Expanded(
@@ -136,8 +131,6 @@ class Cartpage extends StatelessWidget {
                                       ),
                                     ),
                                     const SizedBox(height: 10),
-
-                                    // ---------- Quantity stepper ----------
                                     Container(
                                       decoration: BoxDecoration(
                                         color: isDarkTheme
@@ -182,8 +175,6 @@ class Cartpage extends StatelessWidget {
                                   ],
                                 ),
                               ),
-
-                              // Line total for this product
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
@@ -229,8 +220,6 @@ class Cartpage extends StatelessWidget {
               },
             ),
           ),
-
-          // ---------- Total + Checkout (sits at bottom of the body) ----------
           ValueListenableBuilder<List<Item>>(
             valueListenable: cartItems,
             builder: (context, items, _) {

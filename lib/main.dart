@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:practice/products/products.dart';
+import 'package:practice/screens/about_page.dart';
 import 'package:practice/screens/cart_Page.dart';
+import 'package:practice/screens/contact_page.dart';
 import 'package:practice/screens/deatil.dart';
 import 'package:practice/screens/fav.dart';
 import 'package:practice/screens/home_page.dart';
 import 'package:practice/screens/login_page.dart';
 import 'package:practice/screens/routes.dart';
+import 'package:practice/screens/setting.dart';
 import 'package:practice/widgets/themes.dart';
 
 void main() {
@@ -32,6 +35,9 @@ class MyApp extends StatelessWidget {
           return DetailPage(item: item);
         },
         MyRoute.cartpage: (context) => Cartpage(),
+        MyRoute.aboutpage: (context) => AboutPage(),
+        MyRoute.contactpage: (context) => ContactSupportPage(),
+        MyRoute.settingpage: (context) => SettingsPage(),
       },
     );
   }
