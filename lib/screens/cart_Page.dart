@@ -21,7 +21,7 @@ class Cartpage extends StatelessWidget {
           Expanded(
             child: ValueListenableBuilder<List<Item>>(
               valueListenable: cartItems,
-              builder: (context, _, __) {
+              builder: (context, _, _) {
                 final entries = groupedCartItems();
 
                 if (entries.isEmpty) {

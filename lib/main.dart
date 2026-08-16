@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:practice/products/products.dart';
 import 'package:practice/screens/about_page.dart';
-import 'package:practice/screens/cart_Page.dart';
+import 'package:practice/screens/cart_page.dart';
 import 'package:practice/screens/contact_page.dart';
 import 'package:practice/screens/deatil.dart';
 import 'package:practice/screens/fav.dart';
