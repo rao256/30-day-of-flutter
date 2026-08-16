@@ -276,19 +276,19 @@ class _DetailPageState extends State<DetailPage> {
             ),
           ],
         ),
-
-        // ---------- Bottom action bar ----------
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
             child: Row(
               children: [
-                // Add to cart (plus icon button)
                 Material(
                   color: Colors.transparent,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(14),
                     onTap: () {
+                      for (var i = 0; i < quantity; i++) {
+                        addToCart(item);
+                      }
                       setState(() => isAddedToCart = true);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(

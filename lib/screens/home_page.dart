@@ -347,6 +347,7 @@ class _ProductCardState extends State<_ProductCard> {
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
                             onTap: () {
+                              addToCart(item);
                               setState(() => isAddedToCart = true);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(

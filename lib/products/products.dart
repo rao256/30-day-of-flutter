@@ -17,6 +17,63 @@ void toggleFavorite(Item item) {
   favoriteItems.value = updated;
 }
 
+final ValueNotifier<List<Item>> cartItems = ValueNotifier<List<Item>>([]);
+
+void addToCart(Item item) {
+  final updated = List<Item>.from(cartItems.value);
+  updated.add(item);
+  cartItems.value = updated;
+}
+
+void removeFromCart(Item item) {
+  final updated = List<Item>.from(cartItems.value);
+  updated.remove(item);
+  cartItems.value = updated;
+}
+
+class CartEntry {
+  final Item item;
+  final int quantity;
+  CartEntry(this.item, this.quantity);
+}
+
+List<CartEntry> groupedCartItems() {
+  final Map<String, CartEntry> map = {};
+  for (var item in cartItems.value) {
+    if (map.containsKey(item.id)) {
+      map[item.id] = CartEntry(item, map[item.id]!.quantity + 1);
+    } else {
+      map[item.id] = CartEntry(item, 1);
+    }
+  }
+  return map.values.toList();
+}
+
+void increaseCartQuantity(Item item) => addToCart(item);
+
+void decreaseCartQuantity(Item item) {
+  final updated = List<Item>.from(cartItems.value);
+  final idx = updated.indexWhere((i) => i.id == item.id);
+  if (idx != -1) {
+    updated.removeAt(idx);
+    cartItems.value = updated;
+  }
+}
+
+void removeAllFromCart(Item item) {
+  final updated = List<Item>.from(cartItems.value)
+    ..removeWhere((i) => i.id == item.id);
+  cartItems.value = updated;
+}
+
+double get cartTotalPrice {
+  double total = 0;
+  for (var item in cartItems.value) {
+    total += item.price.toDouble();
+  }
+  return total;
+}
+
 class Item {
   final String id;
   final String name;

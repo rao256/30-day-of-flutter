@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:practice/products/products.dart';
+import 'package:practice/screens/cart_Page.dart';
 import 'package:practice/screens/deatil.dart';
 import 'package:practice/screens/fav.dart';
 import 'package:practice/screens/home_page.dart';
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
           final item = ModalRoute.of(context)!.settings.arguments as Item;
           return DetailPage(item: item);
         },
+        MyRoute.cartpage: (context) => Cartpage(),
       },
     );
   }
