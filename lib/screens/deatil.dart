@@ -39,7 +39,6 @@ class _DetailPageState extends State<DetailPage> {
         extendBodyBehindAppBar: true,
         body: CustomScrollView(
           slivers: [
-            // ---------- Image header ----------
             SliverAppBar(
               expandedHeight: 340,
               pinned: true,
